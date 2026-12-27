@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">SO2 Aim</string>
+    <string name="accessibility_desc">Эмулирует свайпы для доворота камеры к цели.</string>
+</resources>
