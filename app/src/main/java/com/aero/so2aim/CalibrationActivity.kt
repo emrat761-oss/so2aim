@@ -12,6 +12,7 @@ import androidx.appcompat.app.AppCompatActivity
 import org.opencv.android.OpenCVLoader
 import org.opencv.android.Utils
 import org.opencv.core.Mat
+import org.opencv.core.Scalar
 import org.opencv.imgproc.Imgproc
 
 class CalibrationActivity : AppCompatActivity() {
@@ -63,8 +64,8 @@ class CalibrationActivity : AppCompatActivity() {
         Utils.bitmapToMat(b, mat)
         val hsv = Mat()
         Imgproc.cvtColor(mat, hsv, Imgproc.COLOR_RGB2HSV)
-        val lower = Mat(1, 1, hsv.type(), org.opencv.core.Scalar(cfg.hMin.toDouble(), cfg.sMin.toDouble(), cfg.vMin.toDouble()))
-        val upper = Mat(1, 1, hsv.type(), org.opencv.core.Scalar(cfg.hMax.toDouble(), cfg.sMax.toDouble(), cfg.vMax.toDouble()))
+        val lower = Scalar(cfg.hMin.toDouble(), cfg.sMin.toDouble(), cfg.vMin.toDouble())
+        val upper = Scalar(cfg.hMax.toDouble(), cfg.sMax.toDouble(), cfg.vMax.toDouble())
         val mask = Mat()
         org.opencv.core.Core.inRange(hsv, lower, upper, mask)
         val out = Mat()
@@ -72,7 +73,7 @@ class CalibrationActivity : AppCompatActivity() {
         val res = Bitmap.createBitmap(b.width, b.height, Bitmap.Config.ARGB_8888)
         Utils.matToBitmap(out, res)
         findViewById<ImageView>(R.id.ivPreview).setImageBitmap(res)
-        mat.release(); hsv.release(); lower.release(); upper.release(); mask.release(); out.release()
+        mat.release(); hsv.release(); mask.release(); out.release()
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

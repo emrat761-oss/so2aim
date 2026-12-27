@@ -13,8 +13,8 @@ object VisionPipeline {
     fun detect(src: Mat, cfg: HsvConfig): Target? {
         val hsv = Mat()
         Imgproc.cvtColor(src, hsv, Imgproc.COLOR_RGB2HSV)
-        val lower = Mat(1, 1, hsv.type(), Scalar(cfg.hMin.toDouble(), cfg.sMin.toDouble(), cfg.vMin.toDouble()))
-        val upper = Mat(1, 1, hsv.type(), Scalar(cfg.hMax.toDouble(), cfg.sMax.toDouble(), cfg.vMax.toDouble()))
+        val lower = Scalar(cfg.hMin.toDouble(), cfg.sMin.toDouble(), cfg.vMin.toDouble())
+        val upper = Scalar(cfg.hMax.toDouble(), cfg.sMax.toDouble(), cfg.vMax.toDouble())
         val mask = Mat()
         Core.inRange(hsv, lower, upper, mask)
         val k = Imgproc.getStructuringElement(Imgproc.MORPH_RECT, Size(5.0, 5.0))
@@ -40,7 +40,7 @@ object VisionPipeline {
             if (aspect < 0.15 || aspect > 6.0) continue
             if (dist < bestScore) { bestScore = dist; best = Target(cx, cy, area) }
         }
-        hsv.release(); lower.release(); upper.release(); mask.release(); hierarchy.release()
+        hsv.release(); mask.release(); hierarchy.release()
         contours.forEach { it.release() }
         return best
     }
